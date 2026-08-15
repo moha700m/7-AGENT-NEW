@@ -83,14 +83,20 @@ async function initSupabase() {
 
 // ---------- Auth Methods ----------
 
-async function signUp(email, password, fullName) {
+async function signUp(email, password, fullName, memberData = {}) {
   const client = await initSupabase();
   const { data, error } = await client.auth.signUp({
     email,
     password,
     options: {
       data: {
-        full_name: fullName
+        full_name: fullName,
+        display_name: memberData.display_name || fullName,
+        city: memberData.city || null,
+        phone: memberData.phone || null,
+        country_code: memberData.country_code || 'SA',
+        age_confirmed: Boolean(memberData.age_confirmed),
+        rules_accepted_at: memberData.rules_accepted_at || null
       }
     }
   });

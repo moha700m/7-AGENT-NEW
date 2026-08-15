@@ -1,113 +1,23 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>إنشاء حساب جديد — Agent Store</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
-<script>
-tailwind.config = {
-  theme: {
-    extend: {
-      colors: {
-        brand: { 50:'#eefbf4', 100:'#d6f5e3', 500:'#10b981', 600:'#0d9668', 700:'#0a7a56', 900:'#064e38' },
-        night: { 800:'#0f172a', 900:'#0b1120' },
-        gold: '#d4af37'
-      },
-      fontFamily: {
-        head: ['Tajawal','sans-serif'],
-        body: ['"IBM Plex Sans Arabic"','sans-serif']
-      }
-    }
-  }
-}
-</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="إنشاء عضوية لمّة للبالغات في السعودية.">
+  <title>انضمّي إلى لمّة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="font-body bg-night-900 text-slate-800 antialiased min-h-screen flex flex-col">
+<body class="auth-page">
+  <main class="auth-layout">
+    <section class="auth-aside"><a class="brand" href="index.html"><span class="brand-mark"><i class="fa-solid fa-comment-dots"></i></span><span>لمّة</span></a><p class="eyebrow" style="margin-top: 38px;">عضوية مقصودة، وحديث أهدأ</p><h1>مكانكِ بين<br><span>بنات السعودية.</span></h1><p>نحتاج معلومات بسيطة لنقدّم لكِ مطابقة أقرب، ولا نعرض رقم جوالكِ أو بريدكِ للطرف الآخر داخل المحادثة.</p><div class="auth-note"><i class="fa-solid fa-circle-check"></i><span>الخدمة مخصصة للبالغات (18+) المقيمات في السعودية. ينبغي استكمال إعدادات التحقق قبل وصف العضوية بأنها موثقة بالكامل.</span></div></section>
 
-<header class="fixed top-0 inset-x-0 z-50 bg-night-900/90 backdrop-blur-md border-b border-white/5">
-  <nav class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
-    <a href="index.html" class="flex items-center gap-2 font-head font-900 text-2xl text-white">
-      <span class="w-9 h-9 rounded-xl bg-brand-500 flex items-center justify-center"><i class="fa-solid fa-robot text-white text-lg"></i></span>
-      Agent <span class="text-brand-500">Store</span>
-    </a>
-  </nav>
-</header>
-
-<main class="flex-1 flex items-center justify-center pt-24 pb-10 px-4">
-  <div class="hero-glow opacity-30"></div>
-  <div class="w-full max-w-md relative z-10">
-    <div class="bg-white rounded-3xl shadow-2xl p-8 sm:p-10">
-      <div class="text-center mb-8">
-        <h1 class="font-head font-900 text-3xl mb-2">ابدأ رحلتك معنا</h1>
-        <p class="text-slate-500">أنشئ حسابك لتوظيف أول موظف ذكاء اصطناعي لنشاطك</p>
-      </div>
-
-      <form id="register-form" class="space-y-5">
-        <div>
-          <label for="fullName" class="block text-sm font-bold text-slate-700 mb-2">الاسم الكامل</label>
-          <input type="text" id="fullName" required class="w-full border-2 border-slate-100 rounded-xl px-4 py-3 focus:outline-none focus:border-brand-500 transition" placeholder="مثال: محمد العلي">
-        </div>
-        <div>
-          <label for="email" class="block text-sm font-bold text-slate-700 mb-2">البريد الإلكتروني</label>
-          <input type="email" id="email" required class="w-full border-2 border-slate-100 rounded-xl px-4 py-3 focus:outline-none focus:border-brand-500 transition" placeholder="example@mail.com" dir="ltr">
-        </div>
-        <div>
-          <label for="password" class="block text-sm font-bold text-slate-700 mb-2">كلمة المرور</label>
-          <input type="password" id="password" required minlength="6" class="w-full border-2 border-slate-100 rounded-xl px-4 py-3 focus:outline-none focus:border-brand-500 transition" placeholder="••••••••" dir="ltr">
-        </div>
-        
-        <button type="submit" id="submit-btn" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold py-4 rounded-xl transition shadow-lg shadow-brand-500/20">
-          إنشاء الحساب
-        </button>
-
-        <div id="error-msg" class="hidden p-3 bg-red-50 text-red-600 text-sm font-bold rounded-xl text-center"></div>
-        <div id="success-msg" class="hidden p-3 bg-green-50 text-green-600 text-sm font-bold rounded-xl text-center">
-          تم إنشاء الحساب بنجاح! يرجى التحقق من بريدك الإلكتروني لتأكيد الحساب.
-        </div>
-      </form>
-
-      <div class="mt-8 pt-8 border-t border-slate-100 text-center">
-        <p class="text-slate-500 text-sm">لديك حساب بالفعل؟ <a href="login.html" class="text-brand-600 font-bold hover:underline">سجل دخولك هنا</a></p>
-      </div>
-    </div>
-  </div>
-</main>
-
-<script src="js/supabase-config.js"></script>
-<script>
-  const form = document.getElementById('register-form');
-  const errorMsg = document.getElementById('error-msg');
-  const successMsg = document.getElementById('success-msg');
-  const submitBtn = document.getElementById('submit-btn');
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    errorMsg.classList.add('hidden');
-    successMsg.classList.add('hidden');
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'جارٍ إنشاء الحساب...';
-
-    const email = document.getElementById('email').value;
-    const password = document.getElementById('password').value;
-    const fullName = document.getElementById('fullName').value;
-
-    try {
-      await window.SupabaseAPI.signUp(email, password, fullName);
-      successMsg.classList.remove('hidden');
-      form.reset();
-    } catch (err) {
-      errorMsg.textContent = err.message || 'حدث خطأ أثناء إنشاء الحساب';
-      errorMsg.classList.remove('hidden');
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'إنشاء الحساب';
-    }
-  });
-</script>
+    <section class="auth-card"><h2>أنشئي عضويتكِ</h2><p class="subtext">أكملي معلوماتكِ الأساسية لبدء المطابقة النصية.</p><div id="auth-alert" class="auth-alert" role="alert"></div><form id="register-form" novalidate><div class="form-grid"><div class="field"><label for="display-name">الاسم الظاهر</label><input id="display-name" required maxlength="40" placeholder="مثال: هيا"></div><div class="field"><label for="city">المدينة</label><select id="city" required><option value="">اختاري المدينة</option><option>الرياض</option><option>جدة</option><option>الدمام</option><option>مكة</option><option>المدينة</option><option>الخبر</option><option>القصيم</option><option>أبها</option><option>تبوك</option></select></div></div><div class="field"><label for="phone">رقم الجوال السعودي</label><input id="phone" required dir="ltr" inputmode="tel" placeholder="05XXXXXXXX"></div><div class="field"><label for="email">البريد الإلكتروني</label><input id="email" required type="email" dir="ltr" autocomplete="email" placeholder="name@example.com"></div><div class="field"><label for="password">كلمة المرور</label><input id="password" required minlength="8" type="password" dir="ltr" autocomplete="new-password" placeholder="ثمانية أحرف على الأقل"></div><label class="inline-consent"><input id="age-consent" type="checkbox" required><span>أقر أنني بالغة (18+) ومقيمة في المملكة العربية السعودية.</span></label><label class="inline-consent"><input id="rules-consent" type="checkbox" required><span>أوافق على قواعد المجتمع وسياسة الخصوصية، وأتعهد بعدم مشاركة بيانات حساسة داخل المحادثات.</span></label><button id="register-submit" class="button button-berry button-full" type="submit"><i class="fa-solid fa-sparkles"></i> إنشاء العضوية</button></form><p class="auth-switch">لديكِ عضوية بالفعل؟ <a href="login.html">سجّلي دخولكِ</a></p></section>
+  </main>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/auth.js"></script>
 </body>
 </html>

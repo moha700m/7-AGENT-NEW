@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="دردشة لمّة النصية الآمنة.">
+  <title>لمّة | محادثة نصية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="chat-page">
+  <div class="chat-layout">
+    <header class="chatbar">
+      <a class="brand" href="index.html" aria-label="العودة للرئيسية"><span class="brand-mark"><i class="fa-solid fa-comment-dots"></i></span><span>لمّة</span></a>
+      <div class="chatbar-actions"><a class="text-link" href="index.html">الرئيسية</a><button class="quiet-button" id="leave-chat"><i class="fa-solid fa-arrow-right-from-bracket"></i> إنهاء</button></div>
+    </header>
+
+    <main class="chat-main">
+      <aside class="match-sidebar">
+        <h1>مطابقة بهدوء</h1>
+        <p>تساعدكِ لمّة على بدء حديث لطيف بالاهتمامات المشتركة، مع خيارات واضحة لإيقاف أي تواصل.</p>
+        <div class="match-data"><div><span>المدينة</span><b id="side-city">الرياض</b></div><div><span>الاهتمامات</span><b id="side-interests">قيد الاختيار</b></div></div>
+        <button class="button button-dark button-full" id="find-another"><i class="fa-solid fa-forward"></i> تخطّي وابحثي مجددًا</button>
+        <p class="match-safety"><i class="fa-solid fa-shield-heart"></i> لا تشاركي رقمك أو بريدك أو أي بيانات شخصية داخل المحادثة.</p>
+      </aside>
+
+      <section class="conversation" aria-label="المحادثة النصية">
+        <div id="searching-state" class="match-loading">
+          <div class="pulse-circle"><i class="fa-solid fa-sparkles"></i></div>
+          <h2>نبحث عن لمّة مناسبة...</h2>
+          <p id="searching-copy">نراعي المدينة والاهتمامات قدر الإمكان.</p>
+        </div>
+
+        <div id="active-chat" hidden>
+          <header class="chat-partner"><span class="avatar" id="partner-avatar">ن</span><div class="partner-copy"><strong id="partner-name">نورة</strong><span><i class="fa-solid fa-circle"></i> متاحة للمحادثة</span></div><div class="chat-actions"><button class="icon-button" id="report-trigger" title="إبلاغ" aria-label="إبلاغ"><i class="fa-regular fa-flag"></i></button><button class="icon-button" id="block-trigger" title="حظر" aria-label="حظر"><i class="fa-solid fa-ban"></i></button></div></header>
+          <div class="messages" id="messages" aria-live="polite"></div>
+          <form class="composer" id="message-form"><input id="message-input" type="text" maxlength="500" autocomplete="off" placeholder="اكتبي رسالة لطيفة..." aria-label="رسالتك"><button class="send-button" aria-label="إرسال" type="submit"><i class="fa-solid fa-paper-plane"></i></button></form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="report-modal" role="dialog" aria-modal="true" aria-labelledby="report-title"><div class="modal"><h2 id="report-title">إرسال بلاغ</h2><p>أوقفي المحادثة إذا شعرتِ بعدم الارتياح. سيُسجل البلاغ للمراجعة دون إبلاغ الطرف الآخر بتفاصيله.</p><label class="field"><span>ما الذي حدث؟</span><textarea id="report-reason" maxlength="500" placeholder="اكتبي وصفًا مختصرًا"></textarea></label><div class="modal-footer"><button class="button button-muted" data-close-modal>إلغاء</button><button class="button button-berry" id="submit-report">إرسال البلاغ</button></div></div></div>
+  <div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title"><div class="modal"><h2 id="confirm-title">إنهاء التواصل؟</h2><p id="confirm-text">سيُغلق هذا الحوار وتعودين لصفحة البداية.</p><div class="modal-footer"><button class="button button-muted" data-close-modal>رجوع</button><button class="button button-berry" id="confirm-action">تأكيد</button></div></div></div>
+
+  <script src="js/chat.js"></script>
+</body>
+</html>

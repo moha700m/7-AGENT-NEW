@@ -1,169 +1,81 @@
-/* ====== وكيل.AI — السكربت الرئيسي ====== */
+(() => {
+  const form = document.getElementById('quick-match-form');
+  if (!form) return;
 
-// ---------- القائمة الجوال ----------
-const mobileBtn = document.getElementById('mobile-menu-btn');
-const mobileMenu = document.getElementById('mobile-menu');
-mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-document.querySelectorAll('.mobile-link').forEach(a =>
-  a.addEventListener('click', () => mobileMenu.classList.add('hidden'))
-);
+  const cityButtons = [...document.querySelectorAll('.city-choice')];
+  const interestInput = document.getElementById('interest-input');
+  const addInterestButton = document.getElementById('add-interest');
+  const interestTags = document.getElementById('interest-tags');
+  const status = document.getElementById('quick-match-message');
+  let chosenCity = 'الرياض';
+  let interests = [];
 
-// ---------- ظل الهيدر عند التمرير ----------
-const header = document.getElementById('site-header');
-window.addEventListener('scroll', () =>
-  header.classList.toggle('scrolled', window.scrollY > 20)
-);
+  function cleanInterest(value) {
+    return value.replace(/\s+/g, ' ').trim().replace(/[<>]/g, '');
+  }
 
-// ---------- عداد الأرقام في الهيرو ----------
-function animateCounters() {
-  document.querySelectorAll('.stat-num').forEach(el => {
-    const target = +el.dataset.count;
-    let current = 0;
-    const step = Math.max(1, Math.ceil(target / 40));
-    const timer = setInterval(() => {
-      current += step;
-      if (current >= target) { current = target; clearInterval(timer); }
-      el.textContent = current;
-    }, 35);
-  });
-}
-animateCounters();
+  function renderInterests() {
+    interestTags.innerHTML = '';
+    interests.forEach((interest) => {
+      const tag = document.createElement('span');
+      tag.className = 'interest-tag';
+      const label = document.createElement('span');
+      label.textContent = interest;
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.setAttribute('aria-label', `إزالة اهتمام ${interest}`);
+      remove.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+      remove.addEventListener('click', () => {
+        interests = interests.filter((item) => item !== interest);
+        renderInterests();
+      });
+      tag.append(label, remove);
+      interestTags.appendChild(tag);
+    });
+  }
 
-// ---------- محاكاة محادثة واتساب ----------
-const chatBody = document.getElementById('chat-body');
-const chatScript = [
-  { dir: 'in',  text: 'السلام عليكم، أبغى أحجز موعد تنظيف أسنان 🦷', time: '9:41 م' },
-  { dir: 'out', text: 'وعليكم السلام! حياك الله 🌿 أكيد، عندنا مواعيد متاحة بكرة:\n• 10:00 صباحاً\n• 4:30 عصراً\nأي وقت يناسبك؟', time: '9:41 م' },
-  { dir: 'in',  text: '4:30 العصر ممتاز', time: '9:42 م' },
-  { dir: 'out', text: 'تم الحجز ✅\n📅 الأربعاء 4:30 عصراً\n👨‍⚕️ د. خالد المطيري\nراح يوصلك تذكير قبل الموعد بساعتين. نتشرف بزيارتك! 🙏', time: '9:42 م' },
-  { dir: 'in',  text: 'الله يعطيكم العافية، سريعين ما شاء الله 👌', time: '9:43 م' },
-  { dir: 'out', text: 'الله يعافيك! في خدمتك 24 ساعة 💚', time: '9:43 م' }
-];
-
-function addBubble({ dir, text, time }) {
-  const div = document.createElement('div');
-  div.className = `bubble bubble-${dir}`;
-  div.innerHTML = text.replace(/\n/g, '<br>') + `<time>${time}</time>`;
-  chatBody.appendChild(div);
-  chatBody.scrollTop = chatBody.scrollHeight;
-}
-
-function showTyping() {
-  const div = document.createElement('div');
-  div.className = 'bubble bubble-out typing-bubble';
-  div.innerHTML = '<span class="typing-dots"><span></span><span></span><span></span></span>';
-  chatBody.appendChild(div);
-  chatBody.scrollTop = chatBody.scrollHeight;
-  return div;
-}
-
-async function playChat() {
-  chatBody.innerHTML = '';
-  await sleep(800);
-  for (const msg of chatScript) {
-    if (msg.dir === 'out') {
-      const typing = showTyping();
-      await sleep(1200);
-      typing.remove();
-    } else {
-      await sleep(1100);
+  function addInterest(value = interestInput.value) {
+    const interest = cleanInterest(value);
+    if (!interest) return;
+    if (interests.includes(interest)) {
+      interestInput.value = '';
+      return;
     }
-    addBubble(msg);
+    if (interests.length >= 5) {
+      status.textContent = 'يمكنكِ إضافة خمسة اهتمامات كحد أقصى.';
+      return;
+    }
+    interests.push(interest);
+    interestInput.value = '';
+    status.textContent = '';
+    renderInterests();
   }
-  await sleep(6000);
-  playChat(); // إعادة تشغيل المحادثة
-}
-const sleep = ms => new Promise(r => setTimeout(r, ms));
-playChat();
 
-// ---------- تعبئة النموذج تلقائياً من أزرار الأقسام ----------
-document.querySelectorAll('[data-agent]').forEach(btn =>
-  btn.addEventListener('click', () => {
-    const select = document.getElementById('lead-agent');
-    const value = btn.dataset.agent === 'عميل حجز مواعيد' ? 'عميل حجز مواعيد' : btn.dataset.agent;
-    [...select.options].forEach(o => { if (o.text === value) select.value = o.text; });
-  })
-);
-document.querySelectorAll('[data-plan]').forEach(btn =>
-  btn.addEventListener('click', () => {
-    document.getElementById('lead-plan').value = btn.dataset.plan;
-  })
-);
-
-// ---------- إرسال نموذج الطلب (Supabase Integration) ----------
-const form = document.getElementById('lead-form');
-const statusEl = document.getElementById('form-status');
-const submitBtn = document.getElementById('submit-btn');
-
-form.addEventListener('submit', async e => {
-  e.preventDefault();
-
-  // تحقق بسيط
-  let valid = true;
-  ['lead-name', 'lead-phone', 'lead-agent'].forEach(id => {
-    const el = document.getElementById(id);
-    const empty = !el.value.trim();
-    el.classList.toggle('input-error', empty);
-    if (empty) valid = false;
+  cityButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      chosenCity = button.dataset.city || 'أي مدينة';
+      cityButtons.forEach((item) => item.classList.toggle('is-selected', item === button));
+    });
   });
-  const phone = document.getElementById('lead-phone');
-  if (phone.value.trim() && !/^(\+?966|0)?5\d{8}$/.test(phone.value.replace(/[\s-]/g, ''))) {
-    phone.classList.add('input-error');
-    showStatus('فضلاً أدخل رقم جوال سعودي صحيح (05XXXXXXXX)', false);
-    return;
-  }
-  if (!valid) {
-    showStatus('فضلاً عبّي الحقول المطلوبة (*)', false);
-    return;
-  }
 
-  submitBtn.disabled = true;
-  submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جارٍ الإرسال...';
-
-  try {
-    // استخدام Supabase API بدلاً من /tables/leads
-    const leadData = {
-      name: document.getElementById('lead-name').value.trim(),
-      company: document.getElementById('lead-company').value.trim(),
-      phone: phone.value.trim(),
-      agent_type: document.getElementById('lead-agent').value,
-      plan: document.getElementById('lead-plan').value,
-      message: document.getElementById('lead-message').value.trim(),
-      status: 'جديد'
-    };
-
-    // استدعاء Supabase API
-    await window.SupabaseAPI.createLead(leadData);
-    
-    form.reset();
-    showStatus('✅ وصلنا طلبك! بنتواصل معك خلال ساعات العمل إن شاء الله.', true);
-  } catch (err) {
-    console.error('خطأ في إرسال الطلب:', err);
-    showStatus('حصل خطأ أثناء الإرسال، تأكد من الاتصال بالإنترنت أو حاول مرة ثانية.', false);
-  } finally {
-    submitBtn.disabled = false;
-    submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> أرسل الطلب';
-  }
-});
-
-function showStatus(msg, ok) {
-  statusEl.textContent = msg;
-  statusEl.className = `mt-4 text-center font-bold rounded-xl py-3 px-4 ${ok ? 'bg-brand-100 text-brand-900' : 'bg-red-100 text-red-700'}`;
-  statusEl.classList.remove('hidden');
-  if (ok) setTimeout(() => statusEl.classList.add('hidden'), 7000);
-}
-
-// ---------- تأثير الظهور عند التمرير ----------
-const revealTargets = document.querySelectorAll(
-  '.agent-card, .step-card, .feature-card, .price-card, .testimonial-card, .faq-item'
-);
-revealTargets.forEach(el => el.classList.add('reveal'));
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(en => {
-    if (en.isIntersecting) {
-      en.target.classList.add('visible');
-      observer.unobserve(en.target);
+  addInterestButton.addEventListener('click', () => addInterest());
+  interestInput.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      addInterest();
     }
   });
-}, { threshold: 0.12 });
-revealTargets.forEach(el => observer.observe(el));
+  document.querySelectorAll('[data-interest]').forEach((button) => {
+    button.addEventListener('click', () => addInterest(button.dataset.interest || ''));
+  });
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!document.getElementById('quick-consent').checked) {
+      status.textContent = 'للبدء، نحتاج تأكيد أنكِ بالغة ومقيمة في السعودية.';
+      return;
+    }
+    const params = new URLSearchParams({ city: chosenCity, interests: interests.join(',') });
+    window.location.href = `match.html?${params.toString()}`;
+  });
+})();
