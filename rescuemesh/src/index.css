@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Segoe UI", Tahoma, "Noto Kufi Arabic", "Noto Sans Arabic",
+    "Helvetica Neue", Arial, sans-serif;
+
+  /* لوحة عمليات داكنة هادئة عالية التباين */
+  --color-surface-950: #070d19;
+  --color-surface-900: #0b1220;
+  --color-surface-800: #111a2c;
+  --color-surface-700: #182338;
+  --color-surface-600: #22304a;
+  --color-line: #22304a;
+
+  /* ألوان الحالات — لا يُعتمد اللون وحده، فكل حالة لها رمز ونص */
+  --color-state-clear: #34d399;
+  --color-state-possible: #38bdf8;
+  --color-state-check: #f59e0b;
+  --color-state-offline: #8b95a7;
+  --color-state-unknown: #64748b;
+}
+
+html {
+  background: var(--color-surface-950);
+}
+
+body {
+  font-family: var(--font-sans);
+  color: #e2e8f0;
+  background:
+    radial-gradient(1100px 500px at 85% -10%, rgba(56, 189, 248, 0.07), transparent 60%),
+    radial-gradient(900px 500px at 10% 110%, rgba(245, 158, 11, 0.05), transparent 60%),
+    var(--color-surface-950);
+  min-height: 100vh;
+}
+
+/* شبكة مخطط المبنى */
+.plan-grid {
+  background-image:
+    linear-gradient(to left, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+  background-size: 10% 10%;
+}
+
+/* وميض هادئ للمناطق التي تحتاج تفتيشًا */
+@keyframes check-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(245, 158, 11, 0);
+  }
+}
+.needs-check-pulse {
+  animation: check-pulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .needs-check-pulse {
+    animation: none;
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.5);
+  }
+}
+
+/* Focus واضح لكل العناصر التفاعلية */
+:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: rgba(56, 189, 248, 0.3);
+}
+
+/* تمرير أنيق داخل اللوحات */
+.panel-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #22304a transparent;
+}
